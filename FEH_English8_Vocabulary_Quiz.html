@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FEH English 8 · Vocabulary Quiz</title>
+<style>
+:root{font:16px/1.55 system-ui,sans-serif;color:#182743;background:#edf2f9}
+*{box-sizing:border-box}body{margin:0}
+main{max-width:760px;margin:auto;padding:clamp(16px,5vw,40px)}
+header{background:#1f3864;color:white;padding:24px;border-radius:20px 20px 0 0;border-bottom:5px solid #e89031}
+h1,h2,p{margin:0 0 12px}h1{font-size:clamp(1.65rem,5vw,2.4rem);line-height:1.1}
+header p{margin:0 0 8px;color:#dce9fc}section{background:white;padding:clamp(16px,5vw,30px);border-radius:0 0 20px 20px}
+label{display:block;font-weight:650;margin-bottom:14px}
+select,button{font:inherit;border-radius:10px;padding:10px 14px;border:1px solid #a0aec1;background:#fff;color:inherit}
+select{display:block;width:100%;margin-top:5px}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #ad4c0f;outline-offset:3px}
+.primary{background:#1f3864;color:white;border-color:#1f3864}
+#options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.choice{text-align:left}.choice:disabled{cursor:default;opacity:1}.choice:not(:disabled):hover{background:#edf2f9}
+.choice.correct,.good{background:#e2f4eb;color:#16543b;border-color:#23784f}
+.choice.wrong,.bad{background:#ffede5;color:#822e15;border-color:#ae492a}
+#feedback:not(:empty){padding:12px;border-radius:10px;margin-bottom:14px}
+#feedback p{margin:0 0 4px}progress{display:block;width:100%;height:12px;margin:6px 0 18px;accent-color:#246467}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#misses li{margin-bottom:8px}small{color:#3f5272}[hidden]{display:none!important}
+@media(max-width:470px){#options{grid-template-columns:1fr}}
+</style>
+<main>
+<header><p>FEH · ENGLISH 8 · GLOBAL SUCCESS</p><h1>Vocabulary Quiz</h1><p>Units 1–5 · 100 mục từ · A2–A2+</p></header>
+<section id="setup">
+<h2 id="setupTitle" tabindex="-1">Chọn nội dung ôn tập</h2>
+<form id="config">
+<label>Phạm vi <select id="unit"></select></label>
+<label>Hướng câu hỏi <select id="direction"><option value="mix">Anh → Việt và Việt → Anh</option><option value="en">Anh → Việt</option><option value="vi">Việt → Anh</option></select></label>
+<label>Số câu <select id="amount"><option value="10">10 câu</option><option value="20">20 câu</option><option value="all">Tất cả mục từ đã chọn</option></select></label>
+<button class="primary">Bắt đầu</button>
+</form>
+</section>
+<section id="play" hidden>
+<div id="status"></div><progress id="progress" aria-label="Số câu đã trả lời"></progress>
+<small id="instruction"></small><h2 id="question" tabindex="-1"></h2>
+<div id="options"></div><div id="feedback" role="status"></div>
+<div class="controls"><button class="primary" id="next" hidden>Câu tiếp theo</button><button id="exit">Về mục chọn bài</button></div>
+</section>
+<section id="results" hidden>
+<h2 id="resultTitle" tabindex="-1">Kết quả</h2><p id="score"></p>
+<div class="controls"><button class="primary" id="retry">Làm lại câu sai</button><button id="settings">Chọn bài mới</button></div>
+<ul id="misses"></ul>
+</section>
+</main>
+<script id="source" type="application/json">
+[{"unit": 1, "word": "leisure time", "type": "n phr", "meaning": "thời gian rảnh", "example": "in my leisure time", "family": ""}, {"unit": 1, "word": "hobby", "type": "n", "meaning": "sở thích", "example": "take up a hobby", "family": ""}, {"unit": 1, "word": "keen on", "type": "adj phr", "meaning": "say mê", "example": "be keen on chess", "family": ""}, {"unit": 1, "word": "fond of", "type": "adj phr", "meaning": "yêu thích", "example": "be fond of music", "family": ""}, {"unit": 1, "word": "interested in", "type": "adj phr", "meaning": "quan tâm", "example": "be interested in art", "family": ""}, {"unit": 1, "word": "crazy about", "type": "adj phr", "meaning": "rất thích", "example": "be crazy about football", "family": ""}, {"unit": 1, "word": "browse", "type": "v", "meaning": "lướt xem", "example": "browse websites", "family": ""}, {"unit": 1, "word": "surf the net", "type": "v phr", "meaning": "lướt mạng", "example": "surf the net safely", "family": ""}, {"unit": 1, "word": "craft", "type": "n", "meaning": "đồ thủ công", "example": "make crafts", "family": ""}, {"unit": 1, "word": "knitting", "type": "n", "meaning": "việc đan len", "example": "enjoy knitting", "family": ""}, {"unit": 1, "word": "origami", "type": "n", "meaning": "nghệ thuật gấp giấy", "example": "do origami", "family": ""}, {"unit": 1, "word": "board game", "type": "n phr", "meaning": "trò chơi bàn cờ", "example": "play board games", "family": ""}, {"unit": 1, "word": "outdoors", "type": "adv", "meaning": "ngoài trời", "example": "spend time outdoors", "family": ""}, {"unit": 1, "word": "relax", "type": "v", "meaning": "thư giãn", "example": "relax after school", "family": "relaxation (n)"}, {"unit": 1, "word": "connect", "type": "v", "meaning": "kết nối", "example": "connect with friends", "family": "connection (n)"}, {"unit": 1, "word": "prefer", "type": "v", "meaning": "thích hơn", "example": "prefer reading to gaming", "family": ""}, {"unit": 1, "word": "avoid", "type": "v", "meaning": "tránh", "example": "avoid wasting time", "family": ""}, {"unit": 1, "word": "practise", "type": "v", "meaning": "luyện tập", "example": "practise playing the piano", "family": ""}, {"unit": 1, "word": "creative", "type": "adj", "meaning": "sáng tạo", "example": "a creative activity", "family": "creativity (n)"}, {"unit": 1, "word": "DIY", "type": "n", "meaning": "tự làm đồ", "example": "do DIY projects", "family": ""}, {"unit": 2, "word": "countryside", "type": "n", "meaning": "nông thôn", "example": "live in the countryside", "family": ""}, {"unit": 2, "word": "paddy field", "type": "n phr", "meaning": "ruộng lúa", "example": "green paddy fields", "family": ""}, {"unit": 2, "word": "harvest", "type": "n/v", "meaning": "thu hoạch", "example": "harvest rice", "family": ""}, {"unit": 2, "word": "crop", "type": "n", "meaning": "vụ mùa, cây trồng", "example": "grow crops", "family": ""}, {"unit": 2, "word": "herd", "type": "v", "meaning": "chăn dắt", "example": "herd cattle", "family": ""}, {"unit": 2, "word": "cattle", "type": "n", "meaning": "gia súc", "example": "raise cattle", "family": ""}, {"unit": 2, "word": "buffalo", "type": "n", "meaning": "trâu", "example": "ride a buffalo", "family": ""}, {"unit": 2, "word": "orchard", "type": "n", "meaning": "vườn cây ăn quả", "example": "work in an orchard", "family": ""}, {"unit": 2, "word": "pasture", "type": "n", "meaning": "đồng cỏ", "example": "a large pasture", "family": ""}, {"unit": 2, "word": "vast", "type": "adj", "meaning": "rộng lớn", "example": "vast fields", "family": ""}, {"unit": 2, "word": "peaceful", "type": "adj", "meaning": "yên bình", "example": "a peaceful village", "family": "peace (n)"}, {"unit": 2, "word": "picturesque", "type": "adj", "meaning": "đẹp như tranh", "example": "a picturesque landscape", "family": ""}, {"unit": 2, "word": "hospitable", "type": "adj", "meaning": "hiếu khách", "example": "hospitable villagers", "family": "hospitality (n)"}, {"unit": 2, "word": "friendly", "type": "adj", "meaning": "thân thiện", "example": "friendly neighbours", "family": ""}, {"unit": 2, "word": "convenient", "type": "adj", "meaning": "thuận tiện", "example": "convenient transport", "family": "convenience (n)"}, {"unit": 2, "word": "remote", "type": "adj", "meaning": "xa xôi", "example": "a remote village", "family": ""}, {"unit": 2, "word": "load", "type": "v", "meaning": "chất hàng", "example": "load a truck", "family": ""}, {"unit": 2, "word": "unload", "type": "v", "meaning": "dỡ hàng", "example": "unload baskets", "family": ""}, {"unit": 2, "word": "well-trained", "type": "adj", "meaning": "được huấn luyện tốt", "example": "well-trained dogs", "family": ""}, {"unit": 2, "word": "skillfully", "type": "adv", "meaning": "khéo léo", "example": "work skillfully", "family": ""}, {"unit": 3, "word": "teenager", "type": "n", "meaning": "thanh thiếu niên", "example": "a group of teenagers", "family": ""}, {"unit": 3, "word": "pressure", "type": "n", "meaning": "áp lực", "example": "peer pressure", "family": ""}, {"unit": 3, "word": "stress", "type": "n/v", "meaning": "căng thẳng", "example": "deal with stress", "family": "stressful (adj)"}, {"unit": 3, "word": "anxious", "type": "adj", "meaning": "lo lắng", "example": "feel anxious", "family": "anxiety (n)"}, {"unit": 3, "word": "bully", "type": "n/v", "meaning": "bắt nạt", "example": "report bullying", "family": ""}, {"unit": 3, "word": "forum", "type": "n", "meaning": "diễn đàn", "example": "join a forum", "family": ""}, {"unit": 3, "word": "account", "type": "n", "meaning": "tài khoản", "example": "create an account", "family": ""}, {"unit": 3, "word": "upload", "type": "v", "meaning": "tải lên", "example": "upload a photo", "family": ""}, {"unit": 3, "word": "notification", "type": "n", "meaning": "thông báo", "example": "turn off notifications", "family": ""}, {"unit": 3, "word": "log on", "type": "phr v", "meaning": "đăng nhập", "example": "log on to a website", "family": ""}, {"unit": 3, "word": "concentrate", "type": "v", "meaning": "tập trung", "example": "concentrate on homework", "family": ""}, {"unit": 3, "word": "expectation", "type": "n", "meaning": "kỳ vọng", "example": "meet expectations", "family": ""}, {"unit": 3, "word": "schoolwork", "type": "n", "meaning": "bài vở", "example": "finish schoolwork", "family": ""}, {"unit": 3, "word": "club", "type": "n", "meaning": "câu lạc bộ", "example": "join a school club", "family": ""}, {"unit": 3, "word": "competition", "type": "n", "meaning": "cuộc thi", "example": "enter a competition", "family": "compete (v)"}, {"unit": 3, "word": "support", "type": "n/v", "meaning": "hỗ trợ", "example": "ask for support", "family": ""}, {"unit": 3, "word": "communicate", "type": "v", "meaning": "giao tiếp", "example": "communicate with parents", "family": ""}, {"unit": 3, "word": "balanced", "type": "adj", "meaning": "cân bằng", "example": "a balanced schedule", "family": ""}, {"unit": 3, "word": "confident", "type": "adj", "meaning": "tự tin", "example": "feel confident", "family": "confidence (n)"}, {"unit": 3, "word": "solution", "type": "n", "meaning": "giải pháp", "example": "find a solution", "family": ""}, {"unit": 4, "word": "ethnic group", "type": "n phr", "meaning": "dân tộc", "example": "ethnic groups in Viet Nam", "family": ""}, {"unit": 4, "word": "minority", "type": "n", "meaning": "thiểu số", "example": "ethnic minority groups", "family": ""}, {"unit": 4, "word": "majority", "type": "n", "meaning": "đa số", "example": "the majority of people", "family": ""}, {"unit": 4, "word": "stilt house", "type": "n phr", "meaning": "nhà sàn", "example": "live in a stilt house", "family": ""}, {"unit": 4, "word": "terraced field", "type": "n phr", "meaning": "ruộng bậc thang", "example": "beautiful terraced fields", "family": ""}, {"unit": 4, "word": "costume", "type": "n", "meaning": "trang phục", "example": "traditional costumes", "family": ""}, {"unit": 4, "word": "custom", "type": "n", "meaning": "phong tục", "example": "local customs", "family": ""}, {"unit": 4, "word": "culture", "type": "n", "meaning": "văn hóa", "example": "cultural diversity", "family": "cultural (adj)"}, {"unit": 4, "word": "heritage", "type": "n", "meaning": "di sản", "example": "preserve cultural heritage", "family": ""}, {"unit": 4, "word": "communal house", "type": "n phr", "meaning": "nhà sinh hoạt cộng đồng", "example": "visit a communal house", "family": ""}, {"unit": 4, "word": "bamboo", "type": "n", "meaning": "tre", "example": "made of bamboo", "family": ""}, {"unit": 4, "word": "wooden", "type": "adj", "meaning": "bằng gỗ", "example": "a wooden house", "family": ""}, {"unit": 4, "word": "weave", "type": "v", "meaning": "dệt", "example": "weave cloth", "family": ""}, {"unit": 4, "word": "embroidery", "type": "n", "meaning": "nghệ thuật thêu", "example": "traditional embroidery", "family": ""}, {"unit": 4, "word": "instrument", "type": "n", "meaning": "nhạc cụ", "example": "musical instruments", "family": ""}, {"unit": 4, "word": "gong", "type": "n", "meaning": "cồng chiêng", "example": "play the gong", "family": ""}, {"unit": 4, "word": "festival", "type": "n", "meaning": "lễ hội", "example": "attend a festival", "family": ""}, {"unit": 4, "word": "local", "type": "adj", "meaning": "địa phương", "example": "local people", "family": ""}, {"unit": 4, "word": "unique", "type": "adj", "meaning": "độc đáo", "example": "a unique tradition", "family": ""}, {"unit": 4, "word": "preserve", "type": "v", "meaning": "bảo tồn", "example": "preserve traditions", "family": "preservation (n)"}, {"unit": 5, "word": "tradition", "type": "n", "meaning": "truyền thống", "example": "follow a tradition", "family": "traditional (adj)"}, {"unit": 5, "word": "custom", "type": "n", "meaning": "phong tục", "example": "observe a custom", "family": ""}, {"unit": 5, "word": "ancestor", "type": "n", "meaning": "tổ tiên", "example": "worship ancestors", "family": ""}, {"unit": 5, "word": "worship", "type": "v", "meaning": "thờ cúng", "example": "worship at a temple", "family": ""}, {"unit": 5, "word": "offering", "type": "n", "meaning": "lễ vật", "example": "prepare offerings", "family": ""}, {"unit": 5, "word": "ceremony", "type": "n", "meaning": "nghi lễ", "example": "hold a ceremony", "family": ""}, {"unit": 5, "word": "celebration", "type": "n", "meaning": "lễ kỷ niệm", "example": "a family celebration", "family": "celebrate (v)"}, {"unit": 5, "word": "reunion", "type": "n", "meaning": "sum họp", "example": "a family reunion", "family": ""}, {"unit": 5, "word": "respect", "type": "n/v", "meaning": "tôn trọng", "example": "show respect", "family": ""}, {"unit": 5, "word": "generation", "type": "n", "meaning": "thế hệ", "example": "pass down to generations", "family": ""}, {"unit": 5, "word": "pass down", "type": "phr v", "meaning": "truyền lại", "example": "pass down traditions", "family": ""}, {"unit": 5, "word": "table manners", "type": "n phr", "meaning": "phép tắc ăn uống", "example": "learn table manners", "family": ""}, {"unit": 5, "word": "chopsticks", "type": "n", "meaning": "đũa", "example": "use chopsticks", "family": ""}, {"unit": 5, "word": "host", "type": "n/v", "meaning": "chủ nhà; tổ chức", "example": "thank the host", "family": ""}, {"unit": 5, "word": "guest", "type": "n", "meaning": "khách", "example": "welcome guests", "family": ""}, {"unit": 5, "word": "decorate", "type": "v", "meaning": "trang trí", "example": "decorate the house", "family": "decoration (n)"}, {"unit": 5, "word": "lantern", "type": "n", "meaning": "đèn lồng", "example": "hang lanterns", "family": ""}, {"unit": 5, "word": "luck", "type": "n", "meaning": "may mắn", "example": "wish someone good luck", "family": "lucky (adj)"}, {"unit": 5, "word": "occasion", "type": "n", "meaning": "dịp", "example": "a special occasion", "family": ""}, {"unit": 5, "word": "maintain", "type": "v", "meaning": "duy trì", "example": "maintain a custom", "family": ""}]
+</script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const data = JSON.parse(byId('source').textContent);
+const units = ['Tất cả các Unit','Leisure Time','Life in the Countryside','Teenagers','Ethnic Groups of Viet Nam','Our Customs and Traditions'];
+units.forEach((name, i) => byId('unit').add(new Option(i ? 'Unit ' + i + ' · ' + name : name, i)));
+let queue = [], missed = [], index = 0, hits = 0, answered = false;
+
+function view(active, focus) {
+  for (const id of ['setup','play','results']) byId(id).hidden = id !== active;
+  if (focus) byId(focus).focus();
+}
+function shuffle(items) {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+const nearSynonyms = [
+  ['keen on','fond of','interested in','crazy about','prefer'],
+  ['browse','surf the net'],
+  ['ceremony','celebration','occasion'],
+  ['tradition','custom'],
+  ['stress','pressure']
+];
+function answers(item, dir) {
+  const key = dir === 'en' ? 'meaning' : 'word';
+  const correct = item[key];
+  const seen = new Set([correct.toLowerCase()]);
+  const group = nearSynonyms.find(words => words.includes(item.word)) || [];
+  const nearby = data.filter(other => other.unit === item.unit && !group.includes(other.word));
+  const similar = nearby.filter(other => other.type === item.type);
+  const choices = [correct];
+  for (const other of [...shuffle(similar), ...shuffle(nearby)]) {
+    const label = other[key];
+    if (seen.has(label.toLowerCase())) continue;
+    seen.add(label.toLowerCase());
+    choices.push(label);
+    if (choices.length === 4) break;
+  }
+  return {correct, choices: shuffle(choices)};
+}
+function start(round) {
+  queue = round;
+  index = hits = 0;
+  missed = [];
+  showQuestion();
+}
+function showQuestion() {
+  answered = false;
+  const {item, dir} = queue[index];
+  const {correct, choices} = answers(item, dir);
+  byId('status').textContent = 'Câu ' + (index + 1) + '/' + queue.length + ' · Unit ' + item.unit + ' · Đúng ' + hits;
+  byId('progress').max = queue.length;
+  byId('progress').value = index;
+  byId('instruction').textContent = dir === 'en' ? 'Chọn nghĩa tiếng Việt phù hợp' : 'Chọn từ hoặc cụm từ tiếng Anh phù hợp';
+  byId('question').textContent = dir === 'en' ? item.word : item.meaning;
+  byId('question').lang = dir;
+  byId('feedback').replaceChildren();
+  byId('next').hidden = true;
+  byId('options').replaceChildren();
+  choices.forEach((choice, i) => {
+    const button = document.createElement('button');
+    button.className = 'choice';
+    button.lang = dir === 'en' ? 'vi' : 'en';
+    button.textContent = 'ABCD'[i] + '. ' + choice;
+    button.onclick = () => mark(button, choice === correct, choices.indexOf(correct));
+    byId('options').append(button);
+  });
+  view('play','question');
+}
+function mark(button, correct, correctIndex) {
+  if (answered) return;
+  answered = true;
+  const question = queue[index];
+  const item = question.item;
+  if (correct) hits++;
+  else missed.push(question);
+  const buttons = [...byId('options').children];
+  buttons.forEach(choice => choice.disabled = true);
+  buttons[correctIndex].classList.add('correct');
+  if (!correct) button.classList.add('wrong');
+  const feedback = byId('feedback');
+  feedback.className = correct ? 'good' : 'bad';
+  const result = document.createElement('p');
+  result.textContent = (correct ? 'Chính xác! ' : 'Chưa đúng. Đáp án: ') + item.word + ' (' + item.type + ') = ' + item.meaning + '.';
+  const example = document.createElement('p');
+  example.textContent = 'Cụm từ / ví dụ: ' + item.example;
+  feedback.append(result, example);
+  if (item.family) {
+    const family = document.createElement('p');
+    family.textContent = 'Từ cùng họ: ' + item.family;
+    feedback.append(family);
+  }
+  byId('status').textContent = 'Câu ' + (index + 1) + '/' + queue.length + ' · Unit ' + item.unit + ' · Đúng ' + hits;
+  byId('progress').value = index + 1;
+  byId('next').textContent = index + 1 === queue.length ? 'Xem kết quả' : 'Câu tiếp theo';
+  byId('next').hidden = false;
+  byId('next').focus();
+}
+function finish() {
+  byId('score').textContent = hits + '/' + queue.length + ' câu đúng · ' + Math.round(hits / queue.length * 100) + '%';
+  byId('retry').hidden = missed.length === 0;
+  byId('misses').replaceChildren(...missed.map(({item}) => {
+    const li = document.createElement('li');
+    li.textContent = 'Unit ' + item.unit + ' · ' + item.word + ' — ' + item.meaning + ' · ' + item.example;
+    return li;
+  }));
+  view('results','resultTitle');
+}
+byId('config').onsubmit = event => {
+  event.preventDefault();
+  const unit = Number(byId('unit').value);
+  const amount = byId('amount').value;
+  const dir = byId('direction').value;
+  const pool = shuffle(data.filter(item => !unit || item.unit === unit));
+  const selected = amount === 'all' ? pool : pool.slice(0, Number(amount));
+  start(selected.map((item, i) => ({item, dir: dir === 'mix' ? (i % 2 ? 'vi' : 'en') : dir})));
+};
+byId('next').onclick = () => {
+  if (!answered) return;
+  index++;
+  if (index < queue.length) showQuestion();
+  else finish();
+};
+byId('retry').onclick = () => start(shuffle(missed));
+byId('exit').onclick = byId('settings').onclick = () => view('setup','setupTitle');
+</script>
+</html>
